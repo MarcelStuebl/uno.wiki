@@ -14,6 +14,7 @@ erreichbar.
 | [Anleitung](Anleitung) | Installation, Bedienung des Spiels und Anleitung für Entwickler |
 | [Versionen](Versionen) | Alle Versionen mit Datum und den Features, die dazugekommen sind |
 | [Connection](Connection) | Aufbau der Verbindung zwischen Client und Server, JSON-Nachrichten |
+| [Datenbank](Datenbank) | Tabellen, View, Trigger, ER-Diagramm und Zugriff aus dem Java-Code |
 
 ## Weitere Dokumente im Repository
 

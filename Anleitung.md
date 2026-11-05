@@ -342,7 +342,7 @@ Client und Server liegen im selben Maven-Projekt unter
 | `requests/client/` | Nachrichten vom Client an den Server |
 | `requests/server/` | Nachrichten vom Server an den Client |
 | `server/serverconnection/` | WebSocket-Server, Lobbys, Server-Spiellogik, Kartendeck, Mailversand |
-| `server/database/` | Datenbankzugriff für Benutzer, Logs und Spielergebnisse |
+| `server/database/` | Datenbankzugriff für Benutzer, Logs und Spielergebnisse, siehe [Datenbank](Datenbank) |
 | Hauptpaket | JavaFX-Controller für Login, Lobby-Auswahl, Warteraum und Kick-Popup |
 | `src/main/resources/htl/steyr/uno/` | FXML-Dateien, CSS, Kartenbilder, Reaktionsbilder, Icons |
 
@@ -395,6 +395,12 @@ nicht gesetzt, wird sie aus einer `.env`-Datei im Projektordner gelesen. Die
 | `MAIL_USERNAME` | SMTP-Benutzer |
 | `MAIL_PASSWORD` | SMTP-Passwort |
 | `MAIL_SUPPORTMAIL` | Absender- bzw. Support-Adresse |
+
+### Datenbank
+
+Der Server braucht eine MySQL-Datenbank mit den Tabellen, der View und dem
+Trigger aus der Seite [Datenbank](Datenbank). Dort steht auch ein SQL-Skript,
+mit dem man die Datenbank für eine lokale Testumgebung anlegen kann.
 
 ### Lokal starten
 
