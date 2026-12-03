@@ -49,6 +49,10 @@ Das Spiel gibt es nur für Windows.
 Eine Java-Installation ist nicht nötig, die Laufzeitumgebung ist im
 Installationsprogramm enthalten.
 
+Die `.exe` ist nicht signiert. Windows kann deshalb beim Start die Meldung "Der
+Computer wurde durch Windows geschützt" anzeigen. Dann auf "Weitere Informationen"
+und "Trotzdem ausführen" klicken.
+
 ## 2. Verbindung zum Server
 
 Beim Start verbindet sich das Spiel automatisch mit dem Server
