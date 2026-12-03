@@ -5,7 +5,7 @@ Account anlegt, eine Lobby öffnet und spielt. Der zweite Teil richtet sich an
 Entwickler und erklärt, wie man das Projekt baut, den Server startet und eine
 neue Version veröffentlicht.
 
-Die Anleitung beschreibt die Version v1.1.0. Welche Funktion ab welcher Version
+Die Anleitung beschreibt die Version v1.1.1. Welche Funktion ab welcher Version
 verfügbar ist, steht auf der Seite [Versionen](Versionen).
 
 ## Inhalt
@@ -186,7 +186,8 @@ Im Warteraum wartet man, bis alle Mitspieler da sind.
 
 - **Bereit**: Schaltet den eigenen Status zwischen "Bereit" und "Nicht bereit"
   um. Der Button ist erst ab 2 Spielern aktiv. Sobald alle Spieler bereit sind,
-  startet das Spiel automatisch.
+  startet das Spiel nach einem Countdown von 5 Sekunden. Klickt jemand in dieser
+  Zeit auf "Nicht Bereit", wird der Countdown abgebrochen.
 
 ### Nur für den Lobbyleiter
 
@@ -203,7 +204,7 @@ Im Warteraum wartet man, bis alle Mitspieler da sind.
 
 ## 8. Spieltisch
 
-Wenn im Warteraum alle Spieler bereit sind, öffnet sich bei allen der
+Wenn im Warteraum der Countdown abgelaufen ist, öffnet sich bei allen der
 Spieltisch. Das Spiel beginnt, sobald er bei allen geladen ist.
 
 ### Aufbau
@@ -230,7 +231,8 @@ Spieltisch. Das Spiel beginnt, sobald er bei allen geladen ist.
    Dort auf ROT, GELB, GRÜN oder BLAU klicken.
 
 Legt man eine Karte, die nicht passt, oder ist man nicht am Zug, lehnt der
-Server den Zug ab.
+Server den Zug ab. Solange eine Karte über den Tisch fliegt, kann man keine Karte
+legen oder ziehen.
 
 ### Karte ziehen
 

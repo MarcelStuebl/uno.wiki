@@ -19,13 +19,13 @@ zu `UNO-1.0.1.exe`. Alle Versionen vor `v1.0` sind als Vorabversion
 
 | | Version | Datum |
 |---|---|---|
-| Neueste Client-Version | [v1.1.0](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.0) | 26.11.2026 |
-| Server (`release`) | Stand von v1.1.0 | 26.11.2026 |
+| Neueste Client-Version | [v1.1.1](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.1) | 03.12.2026 |
+| Server (`release`) | Stand von v1.1.1 | 03.12.2026 |
 
 Hinweis: Client und Server verwenden seit v1.1.0 das neue WebSocket-Protokoll.
 Clients bis einschließlich v1.0.1 verbinden sich noch über die alte
 Socket-Verbindung und passen nicht mehr zum aktuellen Server. Zum Spielen muss
-deshalb v1.1.0 installiert werden.
+deshalb mindestens v1.1.0 installiert sein.
 
 ## Feature-Übersicht
 
@@ -61,6 +61,7 @@ Feature enthalten ist.
 | Bereit-Status, das Spiel startet, sobald alle bereit sind | v1.1.0 |
 | Liste aller Lobbys in der Lobby-Auswahl | v1.1.0 |
 | Lobby-Typ: offen, auf Anfrage oder nur mit Code | v1.1.0 |
+| Countdown von 5 Sekunden vor dem Spielstart | v1.1.1 |
 
 ### Spiel
 
@@ -83,6 +84,7 @@ Feature enthalten ist.
 | Chat im Spiel mit Taste `T` und Zähler für ungelesene Nachrichten | v1.1.0 |
 | Reaktionen (Herz, wütend, weinend, Mittelfinger) | v1.1.0 |
 | Designs für den Spieltisch (Classic, Desert, Aurora) | v1.1.0 |
+| Animationen beim Legen und Ziehen von Karten | v1.1.1 |
 
 ### Technik
 
@@ -102,6 +104,7 @@ Feature enthalten ist.
 
 | Version | Datum | Art | Download |
 |---|---|---|---|
+| v1.1.1 | 03.12.2026 | Release | [UNO-1.1.1.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.1) |
 | v1.1.0 | 26.11.2026 | Release | [UNO-1.1.0.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.0) |
 | v1.0.1 | 06.04.2026 | Release | [UNO-1.0.1.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.0.1) |
 | v1.0 | 05.04.2026 | Release | [UNO-1.0.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.0) |
@@ -129,6 +132,14 @@ Feature enthalten ist.
 Zwischenstände, während der Release-Workflow eingerichtet wurde.
 
 ## Änderungen pro Version
+
+### v1.1.1 (03.12.2026)
+
+- Countdown von 5 Sekunden, bevor das Spiel startet. Er wird abgebrochen, wenn
+  ein Spieler nicht mehr bereit ist.
+- Karten fliegen beim Legen und Ziehen sichtbar über den Spieltisch. Währenddessen
+  kann man keine Karte legen oder ziehen.
+- Der Button "Bereit" heißt "Nicht Bereit", solange man bereit ist.
 
 ### v1.1.0 (26.11.2026)
 
