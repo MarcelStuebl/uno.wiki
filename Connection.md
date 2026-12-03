@@ -2,8 +2,8 @@
 
 Dieses Dokument beschreibt, wie der UNO-Client mit dem UNO-Server verbunden
 ist, wie Nachrichten durch die Klassen laufen und wie Java-Objekte in JSON
-umgewandelt werden. Das öffentliche Nachrichtenformat ist zusätzlich in
-[`PROTOCOL.md`](https://github.com/MarcelStuebl/uno/blob/master/PROTOCOL.md) dokumentiert.
+umgewandelt werden. Das öffentliche Nachrichtenformat ist zusätzlich im
+[Protokoll](Protokoll) dokumentiert.
 
 ## 1. Überblick
 

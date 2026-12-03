@@ -163,8 +163,8 @@ Neu:
 
 - Kommunikation über WebSockets mit JSON-Nachrichten statt Java-Objektstreams.
   Damit können auch Browser- oder Android-Clients angebunden werden. Beschreibung
-  in [PROTOCOL.md](https://github.com/MarcelStuebl/uno/blob/master/PROTOCOL.md)
-  und auf der Seite [Connection](Connection).
+  im [Protokoll](Protokoll) und auf der Seite
+  [Connection](Connection).
 - Neue Kartenbilder.
 - Chat im Spiel: öffnen mit dem Chat-Button oder der Taste `T`, Zähler für
   ungelesene Nachrichten (1 bis 9+), Scrollen mit dem Mausrad.

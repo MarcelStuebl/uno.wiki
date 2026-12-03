@@ -14,13 +14,13 @@ erreichbar.
 | [Anleitung](Anleitung) | Installation, Bedienung des Spiels und Anleitung für Entwickler |
 | [Versionen](Versionen) | Alle Versionen mit Datum und den Features, die dazugekommen sind |
 | [Connection](Connection) | Aufbau der Verbindung zwischen Client und Server, JSON-Nachrichten |
+| [Protokoll](Protokoll) | Nachrichtenformat für alle Clients, mit allen Requests und Responses |
 | [Datenbank](Datenbank) | Tabellen, View, Trigger, ER-Diagramm und Zugriff aus dem Java-Code |
 
 ## Weitere Dokumente im Repository
 
 - [README](https://github.com/MarcelStuebl/uno/blob/master/README.md)
 - [Regelwerk](https://github.com/MarcelStuebl/uno/blob/master/REGELWERK.md)
-- [Protokoll](https://github.com/MarcelStuebl/uno/blob/master/PROTOCOL.md)
 - [Releases](https://github.com/MarcelStuebl/uno/releases)
 
 ## Team

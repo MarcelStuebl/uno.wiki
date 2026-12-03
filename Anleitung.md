@@ -377,8 +377,8 @@ Client und Server liegen im selben Maven-Projekt unter
 | `src/main/resources/htl/steyr/uno/` | FXML-Dateien, CSS, Kartenbilder, Reaktionsbilder, Icons |
 
 Wie Client und Server kommunizieren, steht auf der Seite
-[Connection](Connection). Das Nachrichtenformat steht in
-[PROTOCOL.md](https://github.com/MarcelStuebl/uno/blob/master/PROTOCOL.md).
+[Connection](Connection). Das Nachrichtenformat steht im
+[Protokoll](Protokoll).
 
 ## 14. Client starten
 
