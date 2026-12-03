@@ -85,9 +85,11 @@ Beim Start verbindet sich das Spiel automatisch mit dem Server
 `server.uno.clouddb.at`. Die Verbindung ist verschlüsselt und läuft über Port `443`.
 Es muss nichts eingestellt werden.
 
-- Während die Verbindung aufgebaut wird, steht "Bitte warten..." am Bildschirm.
-- Wenn der Server nicht erreichbar ist, erscheint "Keine Verbindung zum
-  Server!". Das Spiel versucht es dann alle 5 Sekunden erneut.
+- Bis die Verbindung steht, zeigt das Spiel einen Ladebildschirm mit "Keine
+  Verbindung zum Server!" und "Bitte warten...". Das ist beim Start normal.
+- Wenn der Server nicht erreichbar ist, bleibt der Ladebildschirm stehen. Das Spiel
+  versucht es alle 5 Sekunden erneut. Was man dann tun kann, steht unter
+  [Häufige Probleme](#11-häufige-probleme).
 - Sobald die Verbindung steht, wird der Anmeldebildschirm angezeigt.
 
 ## 3. Account erstellen
@@ -353,7 +355,7 @@ Hier die Regeln so, wie sie im Spiel umgesetzt sind:
 
 | Problem | Lösung |
 |---|---|
-| "Keine Verbindung zum Server!" | Internetverbindung prüfen. Das Spiel versucht es alle 5 Sekunden neu. Bleibt die Meldung, ist der Server gerade nicht erreichbar. |
+| Der Ladebildschirm "Keine Verbindung zum Server!" bleibt stehen | Internetverbindung prüfen. Funktioniert sie, das Spiel in einem anderen Netz versuchen, z. B. über einen Handy-Hotspot. Klappt es dort, sperrt wahrscheinlich ein Webfilter im ersten Netz (z. B. FortiGuard in Schulen und Firmen) den Server. Klappt es auch dort nicht, ist der Server gerade nicht erreichbar. |
 | Kein Code per E-Mail | Spam-Ordner prüfen. Sicherstellen, dass die E-Mail-Adresse richtig geschrieben ist. |
 | "To fast! Try again later." | Es wurde zu oft ein Code angefordert. Kurz warten und neu versuchen. |
 | "Bereit" ist ausgegraut | Es braucht mindestens 2 Spieler in der Lobby. |
