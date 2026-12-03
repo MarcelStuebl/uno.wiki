@@ -24,10 +24,8 @@ Bytes über das Netzwerk geschickt.
 
 Seit v1.2.0 ist die Verbindung mit TLS verschlüsselt (`wss://`). Der Reverse Proxy
 Caddy nimmt sie auf Port `443` an und leitet sie an den UNO-Server auf Port `59362`
-weiter. Die Einrichtung steht in der
-[Anleitung](Anleitung#verschlüsselung-mit-caddy). Direkt auf Port `59362` ist die
-Verbindung (`ws://`) unverschlüsselt. Das nutzen nur lokale Tests und Clients bis
-v1.1.1.
+weiter. Direkt auf Port `59362` ist die Verbindung (`ws://`) unverschlüsselt. Das
+nutzen nur lokale Tests und Clients bis v1.1.1.
 
 ## 2. Aufbau der Verbindung
 

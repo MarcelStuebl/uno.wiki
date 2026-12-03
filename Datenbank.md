@@ -11,7 +11,7 @@ Datenbank zu, sondern immer nur über den Server.
 | Engine | InnoDB |
 | Zeichensatz | `utf8mb4`, Sortierung `utf8mb4_0900_ai_ci` |
 | Zugriff | JDBC über `mysql-connector-j`, Port `3306` |
-| Zugangsdaten | Umgebungsvariablen `DB_HOST`, `DB_DATABASE`, `DB_USER`, `DB_PASSWORD` (siehe [Anleitung](Anleitung#15-server-starten)) |
+| Zugangsdaten | Umgebungsvariablen `DB_HOST`, `DB_DATABASE`, `DB_USER`, `DB_PASSWORD` |
 
 ## Inhalt
 
@@ -22,7 +22,6 @@ Datenbank zu, sondern immer nur über den Server.
 5. [Trigger user_before_delete](#5-trigger-user_before_delete)
 6. [Beziehungen und Löschverhalten](#6-beziehungen-und-löschverhalten)
 7. [Zugriff aus dem Java-Code](#7-zugriff-aus-dem-java-code)
-8. [Datenbank neu anlegen](#8-datenbank-neu-anlegen)
 
 ## 1. Übersicht
 
@@ -339,108 +338,3 @@ Dadurch gibt es nie ein Spiel in `matches` ohne Ergebnis.
    `correct_password = 1` in `log_login` geschrieben.
 4. Stimmt er nicht, wird ein Eintrag mit `user_id = NULL` und
    `correct_password = 0` geschrieben.
-
-## 8. Datenbank neu anlegen
-
-Mit diesem Skript lässt sich die Datenbank für eine lokale Testumgebung neu
-aufbauen. Es enthält nur die Struktur, keine Daten.
-
-<details>
-<summary>SQL-Skript anzeigen</summary>
-
-```sql
-CREATE DATABASE IF NOT EXISTS uno
-  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-USE uno;
-
-CREATE TABLE user (
-  id            INT NOT NULL AUTO_INCREMENT,
-  username      VARCHAR(256) NOT NULL,
-  last_name     VARCHAR(256) NOT NULL,
-  first_name    VARCHAR(256) NOT NULL,
-  email         VARCHAR(256) NOT NULL,
-  created_at    TIMESTAMP NOT NULL,
-  last_login    TIMESTAMP NOT NULL,
-  password_hash VARCHAR(64) NOT NULL,
-  password_salt VARCHAR(32) NOT NULL,
-  profile_image LONGBLOB,
-  PRIMARY KEY (id)
-) ENGINE=InnoDB;
-
-CREATE TABLE log_login (
-  id               INT NOT NULL AUTO_INCREMENT,
-  user_id          INT DEFAULT NULL,
-  username         VARCHAR(256) NOT NULL,
-  ip_address       VARCHAR(256) NOT NULL,
-  time             TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  correct_password TINYINT(1) NOT NULL,
-  PRIMARY KEY (id),
-  KEY fk_log_user (user_id),
-  CONSTRAINT fk_log_user FOREIGN KEY (user_id) REFERENCES user (id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
-CREATE TABLE matches (
-  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  match_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (id)
-) ENGINE=InnoDB;
-
-CREATE TABLE match_results (
-  match_id             INT UNSIGNED NOT NULL,
-  player_count         TINYINT UNSIGNED NOT NULL,
-  first_place_user_id  INT DEFAULT NULL,
-  second_place_user_id INT DEFAULT NULL,
-  third_place_user_id  INT DEFAULT NULL,
-  fourth_place_user_id INT DEFAULT NULL,
-  PRIMARY KEY (match_id),
-  KEY first_place_user_id (first_place_user_id),
-  KEY second_place_user_id (second_place_user_id),
-  KEY third_place_user_id (third_place_user_id),
-  KEY fourth_place_user_id (fourth_place_user_id),
-  CONSTRAINT match_results_ibfk_1 FOREIGN KEY (match_id) REFERENCES matches (id) ON DELETE CASCADE,
-  CONSTRAINT match_results_ibfk_2 FOREIGN KEY (first_place_user_id) REFERENCES user (id),
-  CONSTRAINT match_results_ibfk_3 FOREIGN KEY (second_place_user_id) REFERENCES user (id),
-  CONSTRAINT match_results_ibfk_4 FOREIGN KEY (third_place_user_id) REFERENCES user (id),
-  CONSTRAINT match_results_ibfk_5 FOREIGN KEY (fourth_place_user_id) REFERENCES user (id)
-) ENGINE=InnoDB;
-
-CREATE VIEW user_games_stats AS
-SELECT u.id AS user_id,
-       COUNT(CASE WHEN mr.first_place_user_id = u.id THEN 1 END) AS games_won,
-       COUNT(CASE WHEN mr.first_place_user_id <> u.id THEN 1 END) AS games_lost
-FROM user u
-LEFT JOIN match_results mr
-       ON u.id IN (mr.first_place_user_id, mr.second_place_user_id,
-                   mr.third_place_user_id, mr.fourth_place_user_id)
-GROUP BY u.id;
-
-DELIMITER $$
-CREATE TRIGGER user_before_delete BEFORE DELETE ON user FOR EACH ROW
-BEGIN
-    UPDATE match_results
-    SET first_place_user_id  = NULLIF(first_place_user_id,  OLD.id),
-        second_place_user_id = NULLIF(second_place_user_id, OLD.id),
-        third_place_user_id  = NULLIF(third_place_user_id,  OLD.id),
-        fourth_place_user_id = NULLIF(fourth_place_user_id, OLD.id)
-    WHERE OLD.id IN (first_place_user_id, second_place_user_id,
-                     third_place_user_id, fourth_place_user_id);
-
-    DELETE FROM matches
-    WHERE id IN (
-        SELECT match_id FROM match_results
-        WHERE COALESCE(first_place_user_id, second_place_user_id,
-                       third_place_user_id, fourth_place_user_id) IS NULL
-    );
-END$$
-DELIMITER ;
-```
-
-</details>
-
-Das Skript lässt sich in phpMyAdmin unter "SQL" oder mit dem MySQL-Client
-ausführen:
-
-```bash
-mysql -h <DB_HOST> -u <DB_USER> -p < uno_schema.sql
-```

@@ -13,7 +13,7 @@ welche Features dazugekommen sind.
 Die Versionsnummer des Clients kommt aus dem Tag, zum Beispiel wird `v1.0.1`
 zu `UNO-1.0.1.exe`. Alle Versionen vor `v1.0` sind als Vorabversion
 (Pre-release) markiert. Wie man eine Version veröffentlicht, steht in der
-[Anleitung](Anleitung#16-neue-version-veröffentlichen).
+[Anleitung](Anleitung#15-neue-version-veröffentlichen).
 
 ## Aktueller Stand
 

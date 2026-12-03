@@ -2,8 +2,8 @@
 
 Diese Seite beschreibt Schritt für Schritt, wie man UNO installiert, einen
 Account anlegt, eine Lobby öffnet und spielt. Der zweite Teil richtet sich an
-Entwickler und erklärt, wie man das Projekt baut, den Server startet und eine
-neue Version veröffentlicht.
+Entwickler und erklärt, wie man den Client startet und eine neue Version
+veröffentlicht.
 
 Die Anleitung beschreibt die Version v1.2.0. Welche Funktion ab welcher Version
 verfügbar ist, steht auf der Seite [Versionen](Versionen).
@@ -29,8 +29,7 @@ Teil 2: Entwickler
 12. [Voraussetzungen](#12-voraussetzungen)
 13. [Projektstruktur](#13-projektstruktur)
 14. [Client starten](#14-client-starten)
-15. [Server starten](#15-server-starten)
-16. [Neue Version veröffentlichen](#16-neue-version-veröffentlichen)
+15. [Neue Version veröffentlichen](#15-neue-version-veröffentlichen)
 
 ---
 
@@ -340,8 +339,6 @@ Hier die Regeln so, wie sie im Spiel umgesetzt sind:
 |---|---|
 | JDK | 21 |
 | Maven | 3.x |
-| MySQL | für den Server |
-| Docker | optional, für den Server-Container |
 | IDE | z. B. IntelliJ IDEA |
 
 Repository klonen:
@@ -403,121 +400,15 @@ Zum Testen mit einem lokalen Server den Host auf `ws://localhost` ändern. Der
 Wert von `port` gilt nur, wenn im Host kein Port steht.
 Vor dem Commit wieder auf den Produktionsserver zurückstellen.
 
-## 15. Server starten
-
-Einstiegspunkt ist `htl.steyr.uno.server.serverconnection.Server`. Der Server
-lauscht auf Port `59362`.
-
-### Konfiguration
-
-Der Server liest seine Zugangsdaten aus Umgebungsvariablen. Ist eine Variable
-nicht gesetzt, wird sie aus einer `.env`-Datei im Projektordner gelesen. Die
-`.env` ist in `.gitignore` eingetragen und darf nicht committet werden.
-
-| Variable | Bedeutung |
-|---|---|
-| `DB_HOST` | Adresse des MySQL-Servers |
-| `DB_DATABASE` | Name der Datenbank |
-| `DB_USER` | Datenbank-Benutzer |
-| `DB_PASSWORD` | Datenbank-Passwort |
-| `MAIL_HOST` | SMTP-Server für die Code-E-Mails |
-| `MAIL_PORT` | SMTP-Port |
-| `MAIL_USERNAME` | SMTP-Benutzer |
-| `MAIL_PASSWORD` | SMTP-Passwort |
-| `MAIL_SUPPORTMAIL` | Absender- bzw. Support-Adresse |
-
-### Datenbank
-
-Der Server braucht eine MySQL-Datenbank mit den Tabellen, der View und dem
-Trigger aus der Seite [Datenbank](Datenbank). Dort steht auch ein SQL-Skript,
-mit dem man die Datenbank für eine lokale Testumgebung anlegen kann.
-
-### Lokal starten
-
-Aus der IDE: `Server` direkt starten.
-
-Oder als JAR:
-
-```bash
-mvn -P server clean package -DskipTests
-```
-
-```bash
-java -jar target/server-all.jar
-```
-
-### Mit Docker
-
-Zuerst das JAR wie oben bauen, dann:
-
-```bash
-docker build -t uno-server .
-```
-
-```bash
-docker run -d -p 59362:59362 --env-file .env --name uno-server uno-server
-```
-
-Das veröffentlichte Image für den Raspberry Pi (arm64) liegt unter
-`ghcr.io/marcelstuebl/uno:release`:
-
-```bash
-docker run -d -p 59362:59362 --env-file .env --name uno-server ghcr.io/marcelstuebl/uno:release
-```
-
-### Verschlüsselung mit Caddy
-
-Caddy nimmt verschlüsselte Verbindungen (`wss://`) an und leitet sie an den
-UNO-Server weiter. Das Zertifikat von Let's Encrypt holt und erneuert es selbst.
-
-1. Im Router den externen TCP-Port `443` an Port `59443` des Raspberry Pi
-   weiterleiten. Port `80` wird nicht gebraucht. Die Weiterleitung von `59362`
-   bleibt für Clients bis v1.1.1 bestehen. Port `443` muss aus allen Ländern
-   erreichbar sein, sonst kann Let's Encrypt kein Zertifikat ausstellen.
-2. In Portainer den UNO-Stack öffnen und unter `services:` diesen Container
-   ergänzen:
-
-```yaml
-  caddy:
-    image: caddy:2
-    container_name: uno-caddy
-    labels:
-      - "com.centurylinklabs.watchtower.scope=uno-stack"
-    restart: unless-stopped
-    command: caddy reverse-proxy --from server.uno.clouddb.at --to uno-server:59362
-    ports:
-      - "59443:443"
-    volumes:
-      - caddy_data:/data
-    networks:
-      dbnet:
-        ipv4_address: 172.18.0.22
-```
-
-3. Ganz unten im Stack das Volume für das Zertifikat ergänzen:
-
-```yaml
-volumes:
-  caddy_data:
-```
-
-4. Auf "Update the stack" klicken.
-5. `https://server.uno.clouddb.at` im Browser öffnen. Die Seite darf einen Fehler
-   anzeigen, aber keine Zertifikatswarnung. Klappt das nicht, hilft in Portainer
-   das Log des Containers `uno-caddy`.
-
 ### Tests
 
 ```bash
 mvn test
 ```
 
-## 16. Neue Version veröffentlichen
+## 15. Neue Version veröffentlichen
 
-Client und Server werden getrennt veröffentlicht. Beides läuft automatisch
-über GitHub Actions.
-
-### Client (Windows-EXE)
+Die Windows-EXE wird automatisch über GitHub Actions gebaut.
 
 1. Änderungen auf `master` mergen.
 2. Prüfen, dass in `Client.java` der Produktionsserver eingetragen ist.
@@ -540,16 +431,3 @@ git push origin v1.3.0
 
 Die Versionsnummer der EXE wird aus dem Tag genommen (`v1.3.0` wird zu
 `1.3.0`).
-
-### Server (Docker-Image)
-
-1. Den gewünschten Stand in den Branch `release` mergen und pushen.
-2. Der Workflow `push-ghcr.yml` baut das Server-JAR und ein Docker-Image für
-   `linux/arm64`.
-3. Das Image wird als `ghcr.io/marcelstuebl/uno:release` und zusätzlich mit
-   dem Commit-Hash veröffentlicht.
-4. Auf dem Raspberry Pi das neue Image holen und den Container neu starten.
-
-Wenn sich das Protokoll zwischen Client und Server ändert, müssen Client und
-Server gemeinsam veröffentlicht werden. Sonst können alte Clients sich nicht
-mehr verbinden.
