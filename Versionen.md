@@ -19,13 +19,14 @@ zu `UNO-1.0.1.exe`. Alle Versionen vor `v1.0` sind als Vorabversion
 
 | | Version | Datum |
 |---|---|---|
-| Neueste Client-Version | [v1.1.1](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.1) | 03.12.2026 |
-| Server (`release`) | Stand von v1.1.1 | 03.12.2026 |
+| Neueste Client-Version | [v1.2.0](https://github.com/MarcelStuebl/uno/releases/tag/v1.2.0) | 03.12.2026 |
+| Server (`release`) | Stand von v1.2.0 | 03.12.2026 |
 
 Hinweis: Client und Server verwenden seit v1.1.0 das neue WebSocket-Protokoll.
 Clients bis einschließlich v1.0.1 verbinden sich noch über die alte
 Socket-Verbindung und passen nicht mehr zum aktuellen Server. Zum Spielen muss
-deshalb mindestens v1.1.0 installiert sein.
+deshalb mindestens v1.1.0 installiert sein. Verschlüsselt ist die Verbindung erst
+ab v1.2.0.
 
 ## Feature-Übersicht
 
@@ -99,11 +100,14 @@ Feature enthalten ist.
 | Thread-sicheres Senden von Nachrichten | v1.0.1 |
 | WebSocket-Verbindung mit JSON-Nachrichten statt Java-Objektstreams | v1.1.0 |
 | Statistik wird aus gespeicherten Spielergebnissen berechnet | v1.1.0 |
+| Verschlüsselte Verbindung zum Server (`wss://`) | v1.2.0 |
+| Datenschutzerklärung im Installationsprogramm | v1.2.0 |
 
 ## Alle Versionen
 
 | Version | Datum | Art | Download |
 |---|---|---|---|
+| v1.2.0 | 03.12.2026 | Release | [UNO-1.2.0.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.2.0) |
 | v1.1.1 | 03.12.2026 | Release | [UNO-1.1.1.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.1) |
 | v1.1.0 | 26.11.2026 | Release | [UNO-1.1.0.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.0) |
 | v1.0.1 | 06.04.2026 | Release | [UNO-1.0.1.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.0.1) |
@@ -132,6 +136,16 @@ Feature enthalten ist.
 Zwischenstände, während der Release-Workflow eingerichtet wurde.
 
 ## Änderungen pro Version
+
+### v1.2.0 (03.12.2026)
+
+- Die Verbindung zum Server ist verschlüsselt (`wss://`). Passwörter werden nicht
+  mehr im Klartext übertragen. v1.1.0 und v1.1.1 funktionieren weiterhin, aber
+  unverschlüsselt.
+- Das Installationsprogramm zeigt die
+  [Datenschutzerklärung](https://github.com/MarcelStuebl/uno/blob/master/PRIVACY.md) an.
+- Der Server schreibt hinter dem Reverse Proxy die echte Adresse des Clients ins
+  Log.
 
 ### v1.1.1 (03.12.2026)
 

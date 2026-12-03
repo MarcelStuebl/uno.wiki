@@ -3,7 +3,7 @@
 Dieses Dokument beschreibt, wie der UNO-Client mit dem UNO-Server verbunden
 ist, wie Nachrichten durch die Klassen laufen und wie Java-Objekte in JSON
 umgewandelt werden. Das öffentliche Nachrichtenformat ist zusätzlich in
-[`PROTOCOL.md`](PROTOCOL.md) dokumentiert.
+[`PROTOCOL.md`](https://github.com/MarcelStuebl/uno/blob/master/PROTOCOL.md) dokumentiert.
 
 ## 1. Überblick
 
@@ -17,12 +17,17 @@ Bytes über das Netzwerk geschickt.
 | Transport | `org.java_websocket` |
 | Protokoll | WebSocket-Textnachrichten mit JSON |
 | JSON | Jackson `ObjectMapper` |
+| Öffentlicher Port | `443` (Caddy, TLS) |
 | Server-Port | `59362` |
-| Client-Adresse | `ws://server.uno.clouddb.at:59362` in `Client` |
+| Client-Adresse | `wss://server.uno.clouddb.at:443` in `Client` |
 | Nachrichten | Records/Klassen aus `requests.client` und `requests.server` |
 
-`ws://` ist unverschlüsselt. Für Zugangsdaten wäre in einer produktiven
-Umgebung `wss://` (TLS) erforderlich.
+Seit v1.2.0 ist die Verbindung mit TLS verschlüsselt (`wss://`). Der Reverse Proxy
+Caddy nimmt sie auf Port `443` an und leitet sie an den UNO-Server auf Port `59362`
+weiter. Die Einrichtung steht in der
+[Anleitung](Anleitung#verschlüsselung-mit-caddy). Direkt auf Port `59362` ist die
+Verbindung (`ws://`) unverschlüsselt. Das nutzen nur lokale Tests und Clients bis
+v1.1.1.
 
 ## 2. Aufbau der Verbindung
 
@@ -97,7 +102,8 @@ classDiagram
 2. Der Thread erzeugt `ClientSocketConnection`.
 3. Der Konstruktor baut aus Host und Port eine URI und ruft
    `connectBlocking(10, TimeUnit.SECONDS)` auf.
-4. Der WebSocket-Client führt den WebSocket-Handshake mit `Server` durch.
+4. Der WebSocket-Client führt den WebSocket-Handshake über Caddy mit `Server`
+   durch.
 5. Bei `Server.onOpen(...)` wird für diesen Socket eine neue
    `ServerSocketConnection` erzeugt, in `connections` gespeichert und
    `startReceiving()` aufgerufen.
@@ -119,7 +125,7 @@ sequenceDiagram
     C->>CSC: new(host, port, this)
     CSC->>WS: connectBlocking(max. 10 s)
     WS->>S: WebSocket-Handshake
-    S->>SSC: new(webSocket, server)
+    S->>SSC: new(webSocket, server, clientAddress)
     S->>S: connections.add(SSC)
     S->>SSC: startReceiving()
     CSC-->>C: Konstruktor erfolgreich

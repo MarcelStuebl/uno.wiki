@@ -5,7 +5,7 @@ Account anlegt, eine Lobby öffnet und spielt. Der zweite Teil richtet sich an
 Entwickler und erklärt, wie man das Projekt baut, den Server startet und eine
 neue Version veröffentlicht.
 
-Die Anleitung beschreibt die Version v1.1.1. Welche Funktion ab welcher Version
+Die Anleitung beschreibt die Version v1.2.0. Welche Funktion ab welcher Version
 verfügbar ist, steht auf der Seite [Versionen](Versionen).
 
 ## Inhalt
@@ -43,7 +43,8 @@ Das Spiel gibt es nur für Windows.
 1. Die [Releases-Seite](https://github.com/MarcelStuebl/uno/releases/latest)
    öffnen.
 2. Unter "Assets" die Datei `UNO-<Version>.exe` herunterladen.
-3. Die `.exe` ausführen und dem Installationsassistenten folgen.
+3. Die `.exe` ausführen und dem Installationsassistenten folgen. Er zeigt dabei
+   die Datenschutzerklärung an.
 4. UNO über das Startmenü oder die Verknüpfung starten.
 
 Eine Java-Installation ist nicht nötig, die Laufzeitumgebung ist im
@@ -52,7 +53,8 @@ Installationsprogramm enthalten.
 ## 2. Verbindung zum Server
 
 Beim Start verbindet sich das Spiel automatisch mit dem Server
-`server.uno.clouddb.at` auf Port `59362`. Es muss nichts eingestellt werden.
+`server.uno.clouddb.at`. Die Verbindung ist verschlüsselt und läuft über Port `443`.
+Es muss nichts eingestellt werden.
 
 - Während die Verbindung aufgebaut wird, steht "Bitte warten..." am Bildschirm.
 - Wenn der Server nicht erreichbar ist, erscheint "Keine Verbindung zum
@@ -393,11 +395,12 @@ Der Client verbindet sich mit dem Host, der in
 `src/main/java/htl/steyr/uno/client/Client.java` steht:
 
 ```java
-private final String host = "ws://server.uno.clouddb.at";
+private final String host = "wss://server.uno.clouddb.at:443"; // lokal testen: ws://localhost
 private final int port = 59362;
 ```
 
-Zum Testen mit einem lokalen Server den Host auf `ws://localhost` ändern.
+Zum Testen mit einem lokalen Server den Host auf `ws://localhost` ändern. Der
+Wert von `port` gilt nur, wenn im Host kein Port steht.
 Vor dem Commit wieder auf den Produktionsserver zurückstellen.
 
 ## 15. Server starten
@@ -462,6 +465,47 @@ Das veröffentlichte Image für den Raspberry Pi (arm64) liegt unter
 docker run -d -p 59362:59362 --env-file .env --name uno-server ghcr.io/marcelstuebl/uno:release
 ```
 
+### Verschlüsselung mit Caddy
+
+Caddy nimmt verschlüsselte Verbindungen (`wss://`) an und leitet sie an den
+UNO-Server weiter. Das Zertifikat von Let's Encrypt holt und erneuert es selbst.
+
+1. Im Router den externen TCP-Port `443` an Port `59443` des Raspberry Pi
+   weiterleiten. Port `80` wird nicht gebraucht. Die Weiterleitung von `59362`
+   bleibt für Clients bis v1.1.1 bestehen. Port `443` muss aus allen Ländern
+   erreichbar sein, sonst kann Let's Encrypt kein Zertifikat ausstellen.
+2. In Portainer den UNO-Stack öffnen und unter `services:` diesen Container
+   ergänzen:
+
+```yaml
+  caddy:
+    image: caddy:2
+    container_name: uno-caddy
+    labels:
+      - "com.centurylinklabs.watchtower.scope=uno-stack"
+    restart: unless-stopped
+    command: caddy reverse-proxy --from server.uno.clouddb.at --to uno-server:59362
+    ports:
+      - "59443:443"
+    volumes:
+      - caddy_data:/data
+    networks:
+      dbnet:
+        ipv4_address: 172.18.0.22
+```
+
+3. Ganz unten im Stack das Volume für das Zertifikat ergänzen:
+
+```yaml
+volumes:
+  caddy_data:
+```
+
+4. Auf "Update the stack" klicken.
+5. `https://server.uno.clouddb.at` im Browser öffnen. Die Seite darf einen Fehler
+   anzeigen, aber keine Zertifikatswarnung. Klappt das nicht, hilft in Portainer
+   das Log des Containers `uno-caddy`.
+
 ### Tests
 
 ```bash
@@ -480,21 +524,22 @@ Client und Server werden getrennt veröffentlicht. Beides läuft automatisch
 3. Einen Tag mit `v` am Anfang erstellen und pushen:
 
 ```bash
-git tag v1.2.0
+git tag v1.3.0
 ```
 
 ```bash
-git push origin v1.2.0
+git push origin v1.3.0
 ```
 
 4. Der Workflow `client-release.yml` baut mit `jpackage` die Datei
-   `UNO-1.2.0.exe` und hängt sie an das GitHub-Release `v1.2.0`.
+   `UNO-1.3.0.exe` und hängt sie an das GitHub-Release `v1.3.0`. Die Beschreibung
+   kommt aus `.github/release-notes.md`, die Liste der Änderungen ergänzt GitHub.
 5. Auf der [Releases-Seite](https://github.com/MarcelStuebl/uno/releases)
-   kontrollieren, ob die EXE dabei ist, und eine Beschreibung ergänzen.
+   kontrollieren, ob die EXE dabei ist.
 6. Die neue Version auf der Seite [Versionen](Versionen) eintragen.
 
-Die Versionsnummer der EXE wird aus dem Tag genommen (`v1.2.0` wird zu
-`1.2.0`).
+Die Versionsnummer der EXE wird aus dem Tag genommen (`v1.3.0` wird zu
+`1.3.0`).
 
 ### Server (Docker-Image)
 
