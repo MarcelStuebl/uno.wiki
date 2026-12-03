@@ -5,11 +5,8 @@ Account anlegt, eine Lobby öffnet und spielt. Der zweite Teil richtet sich an
 Entwickler und erklärt, wie man das Projekt baut, den Server startet und eine
 neue Version veröffentlicht.
 
-Die Anleitung beschreibt den aktuellen Stand auf `master`. Einige Funktionen,
-zum Beispiel der Chat im Spiel, die Reaktionen, der Kick-Button und die Liste
-"Vergangene Spiele", sind erst in der nächsten Version enthalten. Welche
-Funktion ab welcher Version verfügbar ist, steht auf der Seite
-[Versionen](Versionen).
+Die Anleitung beschreibt die Version v1.1.0. Welche Funktion ab welcher Version
+verfügbar ist, steht auf der Seite [Versionen](Versionen).
 
 ## Inhalt
 
@@ -157,6 +154,20 @@ Mögliche Fehlermeldungen:
 Gibt es zu einem 6-stelligen Code keine Lobby, wird derzeit keine Meldung
 angezeigt, und man bleibt in der Lobby-Auswahl.
 
+### Lobby-Liste
+
+Die Liste zeigt alle Lobbys mit Lobbyleiter, Spielvariante und Spieleranzahl.
+Ein Klick auf eine Lobby tritt ihr bei. Das Symbol zeigt den Lobby-Typ:
+
+| Symbol | Typ | Beitreten |
+|---|---|---|
+| 🌐 | Offene Lobby | Sofort per Klick. |
+| ✋ | Auf Anfrage | Der Lobbyleiter muss die Anfrage innerhalb von 14 Sekunden annehmen. Das gilt auch beim Beitreten mit Code. |
+| 🔒 | Nur Code | Nur mit dem 6-stelligen Code. |
+
+Wird eine Anfrage abgelehnt oder nicht beantwortet, erscheint "Unknown error.
+Please try again."
+
 ## 7. Warteraum der Lobby
 
 Im Warteraum wartet man, bis alle Mitspieler da sind.
@@ -173,10 +184,17 @@ Im Warteraum wartet man, bis alle Mitspieler da sind.
 - **Lobby verlassen**: Führt zurück zur Lobby-Auswahl. Verlässt der letzte
   Spieler die Lobby, wird sie gelöscht.
 
+- **Bereit**: Schaltet den eigenen Status zwischen "Bereit" und "Nicht bereit"
+  um. Der Button ist erst ab 2 Spielern aktiv. Sobald alle Spieler bereit sind,
+  startet das Spiel automatisch.
+
 ### Nur für den Lobbyleiter
 
-- **Spielen**: Startet das Spiel. Der Button ist nur für den Lobbyleiter
-  sichtbar und erst ab 2 Spielern aktiv.
+- **Spielvariante**: "UNO Classic" oder "UNO Dos". "UNO Dos" hat noch keine
+  eigenen Regeln und spielt sich wie "UNO Classic".
+- **Lobby-Typ**: "Offene Lobby", "Auf Anfrage" oder "Nur Code". Neue Lobbys
+  stehen auf "Nur Code". Was die Typen bedeuten, steht bei der
+  [Lobby-Liste](#lobby-liste).
 - **Kick**: Neben jedem anderen Spieler steht ein Kick-Button. Damit wird der
   Spieler aus der Lobby entfernt. Im Chat wird angezeigt, dass er die Lobby
   verlassen hat. Der entfernte Spieler sieht die Meldung "Du wurdest vom
@@ -185,8 +203,8 @@ Im Warteraum wartet man, bis alle Mitspieler da sind.
 
 ## 8. Spieltisch
 
-Wenn der Lobbyleiter auf "Spielen" klickt, öffnet sich bei allen Spielern der
-Spieltisch. Das Spiel beginnt erst, wenn alle Clients bereit sind.
+Wenn im Warteraum alle Spieler bereit sind, öffnet sich bei allen der
+Spieltisch. Das Spiel beginnt, sobald er bei allen geladen ist.
 
 ### Aufbau
 
@@ -201,6 +219,7 @@ Spieltisch. Das Spiel beginnt erst, wenn alle Clients bereit sind.
 | Unten links | Die Leiste mit Reaktionen. |
 | Unten rechts | Der Chat-Button. |
 | Oben rechts | Der Button "X" zum Beenden. |
+| Oben links | Die Auswahl für das Design des Spieltisches. |
 
 ### Karte legen
 
@@ -247,8 +266,13 @@ aktiv.
 ### Reaktionen
 
 In der Leiste unten links gibt es vier Reaktionen: Herz, wütend, weinend und
-Mittelfinger. Ein Klick darauf zeigt die Reaktion bei allen Spielern kurz am
-Bildschirm an.
+Mittelfinger. Ein Klick darauf zeigt die Reaktion bei allen Spielern kurz an.
+Reaktionen der Gegner erscheinen direkt bei ihrem Profil.
+
+### Design ändern
+
+Oben links kann man zwischen Classic, Desert und Aurora wechseln. Das Design
+gilt nur für den eigenen Bildschirm.
 
 ### Spiel verlassen
 
@@ -296,7 +320,8 @@ Hier die Regeln so, wie sie im Spiel umgesetzt sind:
 | "Keine Verbindung zum Server!" | Internetverbindung prüfen. Das Spiel versucht es alle 5 Sekunden neu. Bleibt die Meldung, ist der Server gerade nicht erreichbar. |
 | Kein Code per E-Mail | Spam-Ordner prüfen. Sicherstellen, dass die E-Mail-Adresse richtig geschrieben ist. |
 | "To fast! Try again later." | Es wurde zu oft ein Code angefordert. Kurz warten und neu versuchen. |
-| "Spielen" ist ausgegraut | Es braucht mindestens 2 Spieler in der Lobby. Nur der Lobbyleiter kann starten. |
+| "Bereit" ist ausgegraut | Es braucht mindestens 2 Spieler in der Lobby. |
+| Das Spiel startet nicht | Alle Spieler in der Lobby müssen auf "Bereit" stehen. |
 | Lobby beitreten geht nicht | Code prüfen. Die Lobby kann voll sein, das Spiel läuft schon oder die Lobby gibt es nicht mehr. |
 | Karte lässt sich nicht legen | Man ist nicht am Zug oder die Karte passt nicht. Bei einer offenen +2/+4-Strafe darf nur gestapelt oder gezogen werden. |
 | Alte Version verbindet nicht | Die neueste Version von der [Releases-Seite](https://github.com/MarcelStuebl/uno/releases/latest) installieren. Siehe auch [Versionen](Versionen). |
@@ -453,21 +478,21 @@ Client und Server werden getrennt veröffentlicht. Beides läuft automatisch
 3. Einen Tag mit `v` am Anfang erstellen und pushen:
 
 ```bash
-git tag v1.1.0
+git tag v1.2.0
 ```
 
 ```bash
-git push origin v1.1.0
+git push origin v1.2.0
 ```
 
 4. Der Workflow `client-release.yml` baut mit `jpackage` die Datei
-   `UNO-1.1.0.exe` und hängt sie an das GitHub-Release `v1.1.0`.
+   `UNO-1.2.0.exe` und hängt sie an das GitHub-Release `v1.2.0`.
 5. Auf der [Releases-Seite](https://github.com/MarcelStuebl/uno/releases)
    kontrollieren, ob die EXE dabei ist, und eine Beschreibung ergänzen.
 6. Die neue Version auf der Seite [Versionen](Versionen) eintragen.
 
-Die Versionsnummer der EXE wird aus dem Tag genommen (`v1.1.0` wird zu
-`1.1.0`).
+Die Versionsnummer der EXE wird aus dem Tag genommen (`v1.2.0` wird zu
+`1.2.0`).
 
 ### Server (Docker-Image)
 

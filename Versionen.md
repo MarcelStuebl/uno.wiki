@@ -19,14 +19,13 @@ zu `UNO-1.0.1.exe`. Alle Versionen vor `v1.0` sind als Vorabversion
 
 | | Version | Datum |
 |---|---|---|
-| Neueste Client-Version | [v1.0.1](https://github.com/MarcelStuebl/uno/releases/tag/v1.0.1) | 06.04.2026 |
-| Server (`release`) | Stand von `master` | 27.10.2026 |
+| Neueste Client-Version | [v1.1.0](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.0) | 26.11.2026 |
+| Server (`release`) | Stand von v1.1.0 | 26.11.2026 |
 
-Hinweis: Der Branch `release` enthält bereits die Änderungen aus
-[In Entwicklung](#in-entwicklung), darunter das neue WebSocket-Protokoll. Der
-Client v1.0.1 verbindet sich noch über die alte Socket-Verbindung mit
-Java-Objektstreams und passt deshalb nicht zum aktuellen Server. Mit dem
-nächsten Client-Release ist das wieder einheitlich.
+Hinweis: Client und Server verwenden seit v1.1.0 das neue WebSocket-Protokoll.
+Clients bis einschließlich v1.0.1 verbinden sich noch über die alte
+Socket-Verbindung und passen nicht mehr zum aktuellen Server. Zum Spielen muss
+deshalb v1.1.0 installiert werden.
 
 ## Feature-Übersicht
 
@@ -42,7 +41,7 @@ Feature enthalten ist.
 | Passwort vergessen mit Code per E-Mail | v0.1.2 |
 | Profilbild ändern | v0.1.2 |
 | Statistik in der Lobby-Auswahl (Spiele, Siege) | v0.2 |
-| Liste "Vergangene Spiele" mit Platzierung und Mitspielern | In Entwicklung |
+| Liste "Vergangene Spiele" mit Platzierung und Mitspielern | v1.1.0 |
 
 ### Lobby
 
@@ -51,14 +50,17 @@ Feature enthalten ist.
 | Lobby erstellen und mit 6-stelligem Code beitreten | v0.1.2 |
 | Maximal 4 Spieler pro Lobby | v0.1.2 |
 | Chat im Warteraum | v0.1.2 |
-| Nur der Lobbyleiter kann das Spiel starten | v0.1.2 |
+| Nur der Lobbyleiter kann das Spiel starten (bis v1.0.1) | v0.1.2 |
 | Profilbilder in der Spielerliste | v0.1.2.7 |
 | Fehlermeldungen bei ungültigem Lobby-Code | v0.1.3.1 |
 | Chat scrollt automatisch zur neuesten Nachricht | v0.1.3.5 |
 | Lobby-Code per Klick kopieren | v0.2 |
-| "Spielen" erst ab 2 Spielern aktiv | v0.2 |
+| "Spielen" erst ab 2 Spielern aktiv (bis v1.0.1) | v0.2 |
 | Fehlermeldungen in der Lobby-Auswahl (Lobby voll, Spiel läuft schon) | v0.2 |
-| Spieler aus der Lobby entfernen (Kick) mit Hinweisfenster | In Entwicklung |
+| Spieler aus der Lobby entfernen (Kick) mit Hinweisfenster | v1.1.0 |
+| Bereit-Status, das Spiel startet, sobald alle bereit sind | v1.1.0 |
+| Liste aller Lobbys in der Lobby-Auswahl | v1.1.0 |
+| Lobby-Typ: offen, auf Anfrage oder nur mit Code | v1.1.0 |
 
 ### Spiel
 
@@ -77,9 +79,10 @@ Feature enthalten ist.
 | "Say UNO"-Button mit 3 Sekunden Zeit und 2 Strafkarten | v1.0 |
 | Richtungswechsel wirkt bei 2 Spielern wie Aussetzen | v1.0 |
 | Sperre gegen doppeltes Ziehen (1 Sekunde) | v1.0 |
-| Neue Kartenbilder | In Entwicklung |
-| Chat im Spiel mit Taste `T` und Zähler für ungelesene Nachrichten | In Entwicklung |
-| Reaktionen (Herz, wütend, weinend, Mittelfinger) | In Entwicklung |
+| Neue Kartenbilder | v1.1.0 |
+| Chat im Spiel mit Taste `T` und Zähler für ungelesene Nachrichten | v1.1.0 |
+| Reaktionen (Herz, wütend, weinend, Mittelfinger) | v1.1.0 |
+| Designs für den Spieltisch (Classic, Desert, Aurora) | v1.1.0 |
 
 ### Technik
 
@@ -92,14 +95,14 @@ Feature enthalten ist.
 | Heartbeat zur Überwachung der Verbindung | v0.1.3.5 |
 | Programm-Icon und Fenstertitel | v0.1.3.5 |
 | Thread-sicheres Senden von Nachrichten | v1.0.1 |
-| WebSocket-Verbindung mit JSON-Nachrichten statt Java-Objektstreams | In Entwicklung |
-| Statistik wird aus gespeicherten Spielergebnissen berechnet | In Entwicklung |
+| WebSocket-Verbindung mit JSON-Nachrichten statt Java-Objektstreams | v1.1.0 |
+| Statistik wird aus gespeicherten Spielergebnissen berechnet | v1.1.0 |
 
 ## Alle Versionen
 
 | Version | Datum | Art | Download |
 |---|---|---|---|
-| In Entwicklung | ab 16.04.2026 | noch nicht veröffentlicht | - |
+| v1.1.0 | 26.11.2026 | Release | [UNO-1.1.0.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.0) |
 | v1.0.1 | 06.04.2026 | Release | [UNO-1.0.1.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.0.1) |
 | v1.0 | 05.04.2026 | Release | [UNO-1.0.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.0) |
 | v0.2 | 05.04.2026 | Vorabversion | [UNO-0.2.exe](https://github.com/MarcelStuebl/uno/releases/tag/v0.2) |
@@ -129,9 +132,9 @@ Zwischenstände, während der Release-Workflow eingerichtet wurde. Der Tag
 
 ## Änderungen pro Version
 
-### In Entwicklung
+### v1.1.0 (26.11.2026)
 
-Stand auf `master` und `release` seit v1.0.1. Noch keine Client-EXE.
+Ältere Clients können sich nicht mehr mit dem Server verbinden.
 
 Neu:
 
@@ -142,9 +145,19 @@ Neu:
 - Neue Kartenbilder.
 - Chat im Spiel: öffnen mit dem Chat-Button oder der Taste `T`, Zähler für
   ungelesene Nachrichten (1 bis 9+), Scrollen mit dem Mausrad.
-- Reaktionen im Spiel: Herz, wütend, weinend und Mittelfinger.
+- Reaktionen im Spiel: Herz, wütend, weinend und Mittelfinger. Reaktionen der
+  Gegner erscheinen direkt bei ihrem Profil.
+- Designs für den Spieltisch: Classic, Desert (mit Steppenläufer) und Aurora
+  (mit Schneeflocken).
+- Bereit-Status im Warteraum: Der Button "Bereit" ersetzt "Spielen". Das Spiel
+  startet automatisch, sobald alle Spieler bereit sind.
+- Liste aller Lobbys in der Lobby-Auswahl, Beitreten per Klick.
+- Lobby-Einstellungen für den Lobbyleiter: offene Lobby, auf Anfrage oder nur
+  mit Code.
+- Auswahl der Spielvariante "UNO Classic" oder "UNO Dos". "UNO Dos" hat noch
+  keine eigenen Regeln und spielt sich wie "UNO Classic".
 - Kick-Button im Warteraum für den Lobbyleiter. Der entfernte Spieler bekommt
-  ein Hinweisfenster, im Chat wird der Austritt angezeigt.
+  ein Hinweisfenster. Im Chat wird angezeigt, wenn jemand die Lobby verlässt.
 - Liste "Vergangene Spiele" über den Button "Stats" mit Datum, Platzierung und
   Mitspielern.
 - Spielergebnisse werden in der Datenbank gespeichert. Spiele und Siege werden
@@ -162,6 +175,8 @@ Abhängigkeiten:
 
 - `jakarta.mail` 2.0.1 auf 2.0.2
 - `jackson-databind` 2.18.2 auf 2.18.11
+- `mysql-connector-j` 8.2.0 auf 26.10.0
+- `lombok` 1.18.42 neu dazugekommen
 
 ### v1.0.1 (06.04.2026)
 
