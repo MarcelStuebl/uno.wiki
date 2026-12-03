@@ -106,7 +106,6 @@ Feature enthalten ist.
 | v1.0.1 | 06.04.2026 | Release | [UNO-1.0.1.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.0.1) |
 | v1.0 | 05.04.2026 | Release | [UNO-1.0.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.0) |
 | v0.2 | 05.04.2026 | Vorabversion | [UNO-0.2.exe](https://github.com/MarcelStuebl/uno/releases/tag/v0.2) |
-| 1.3.7 | 05.04.2026 | nur Tag | - |
 | v0.1.3.6 | 04.04.2026 | Vorabversion | [UNO-0.1.3.6.exe](https://github.com/MarcelStuebl/uno/releases/tag/v0.1.3.6) |
 | v0.1.3.5 | 04.04.2026 | Vorabversion | [UNO-0.1.3.5.exe](https://github.com/MarcelStuebl/uno/releases/tag/v0.1.3.5) |
 | v0.1.3.4 | 04.04.2026 | nur Tag | - |
@@ -127,8 +126,7 @@ Feature enthalten ist.
 | v0.1.0 | 29.03.2026 | nur Tag | - |
 
 "Nur Tag" bedeutet, dass zu diesem Tag keine EXE gebaut wurde. Das waren
-Zwischenstände, während der Release-Workflow eingerichtet wurde. Der Tag
-`1.3.7` ohne `v` zeigt auf denselben Commit wie `v0.2`.
+Zwischenstände, während der Release-Workflow eingerichtet wurde.
 
 ## Änderungen pro Version
 
