@@ -7,7 +7,7 @@ welche Features dazugekommen sind.
 
 | Teil | Wie wird veröffentlicht | Ergebnis |
 |---|---|---|
-| Client | Git-Tag `v...` pushen | GitHub-Release mit `UNO-<Version>.exe` |
+| Client | Git-Tag `v...` pushen | GitHub-Release mit `UNO-<Version>.exe` und `UNO-<Version>-linux.tar.gz` |
 | Server | Push auf den Branch `release` | Docker-Image `ghcr.io/marcelstuebl/uno:release` |
 
 Die Versionsnummer des Clients kommt aus dem Tag, zum Beispiel wird `v1.0.1`
@@ -19,8 +19,8 @@ zu `UNO-1.0.1.exe`. Alle Versionen vor `v1.0` sind als Vorabversion
 
 | | Version | Datum |
 |---|---|---|
-| Neueste Client-Version | [v1.2.0](https://github.com/MarcelStuebl/uno/releases/tag/v1.2.0) | 03.12.2026 |
-| Server (`release`) | Stand von v1.2.0 | 03.12.2026 |
+| Neueste Client-Version | [v1.2.1](https://github.com/MarcelStuebl/uno/releases/tag/v1.2.1) | 03.12.2026 |
+| Server (`release`) | Stand von v1.2.1 | 03.12.2026 |
 
 Hinweis: Client und Server verwenden seit v1.1.0 das neue WebSocket-Protokoll.
 Clients bis einschließlich v1.0.1 verbinden sich noch über die alte
@@ -102,11 +102,13 @@ Feature enthalten ist.
 | Statistik wird aus gespeicherten Spielergebnissen berechnet | v1.1.0 |
 | Verschlüsselte Verbindung zum Server (`wss://`) | v1.2.0 |
 | Datenschutzerklärung im Installationsprogramm | v1.2.0 |
+| Linux-Version (`tar.gz`) über GitHub Actions | v1.2.1 |
 
 ## Alle Versionen
 
 | Version | Datum | Art | Download |
 |---|---|---|---|
+| v1.2.1 | 03.12.2026 | Release | [UNO-1.2.1.exe und UNO-1.2.1-linux.tar.gz](https://github.com/MarcelStuebl/uno/releases/tag/v1.2.1) |
 | v1.2.0 | 03.12.2026 | Release | [UNO-1.2.0.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.2.0) |
 | v1.1.1 | 03.12.2026 | Release | [UNO-1.1.1.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.1) |
 | v1.1.0 | 26.11.2026 | Release | [UNO-1.1.0.exe](https://github.com/MarcelStuebl/uno/releases/tag/v1.1.0) |
@@ -136,6 +138,14 @@ Feature enthalten ist.
 Zwischenstände, während der Release-Workflow eingerichtet wurde.
 
 ## Änderungen pro Version
+
+### v1.2.1 (03.12.2026)
+
+- Das Spiel gibt es jetzt auch für Linux. Wie man es startet, steht in der
+  [Anleitung](Anleitung#linux).
+- Codes per E-Mail gelten nur noch für den Account oder die E-Mail-Adresse, für die
+  sie angefordert wurden. Sie sind 10 Minuten gültig, und nach 5 falschen Eingaben
+  braucht man einen neuen. Das prüft der Server, es gilt also auch für ältere Clients.
 
 ### v1.2.0 (03.12.2026)
 

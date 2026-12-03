@@ -93,15 +93,23 @@ Der Client sendet Nachrichten mit diesen `type`-Werten:
 | `ForgotPasswordSendCodeRequest` | `code` |
 | `ChangePasswordRequest` | `email`, `code`, `newPassword` |
 | `CreateLobbyRequest` | `user` |
-| `JoinLobbyRequest` | `lobbyId` |
+| `GetAllLobbiesRequest` | leerer Payload `{}` |
+| `JoinLobbyRequest` | `lobbyId`, `joinMethod` |
+| `UserRequestsJoinLobbyRequest` | `response`, `isAccepted` |
 | `LeaveLobbyRequest` | `user` |
+| `KickPlayerFromLobbyRequest` | `username` |
+| `ChangeLobbyConfigRequest` | `lobbyMode`, `LobbyType` |
+| `ChangeLobbySettingsRequest` | `lobbyId`, `mode`, `type` |
+| `UserReadyRequest` | `ready`, `username` |
 | `SendChatMessageRequest` | `message`, `user` |
+| `SendEmojiReactionRequest` | `emoji` |
 | `StartGameRequest` | `user` |
 | `ReadyInGameTableRequest` | `player` |
 | `CardPlayedRequest` | `card`, `drawPenaltyValue`, `player`, `chosenColor` |
 | `RequestCardRequest` | `player`, `amount` |
 | `SayUnoRequest` | `player` |
 | `SetProfileImageRequest` | `user`, `imageData` |
+| `GetMatchesStatisticsRequest` | `user` |
 | `HeartbeatPingRequest` | `timestamp` |
 
 Beispiel für eine Lobby:
@@ -111,10 +119,24 @@ Beispiel für eine Lobby:
   "version": 1,
   "type": "JoinLobbyRequest",
   "payload": {
-    "lobbyId": 12
+    "lobbyId": 123456,
+    "joinMethod": 2
   }
 }
 ```
+
+Hinweise zu einzelnen Requests:
+
+- `KickPlayerFromLobbyRequest` und `ChangeLobbyConfigRequest` wirken nur, wenn sie
+  der Lobbyleiter sendet. Ein Kick ist während des Spiels nicht möglich.
+- Bei `ChangeLobbyConfigRequest` bleibt ein Wert unverändert, wenn er `null` ist.
+  `LobbyType` beginnt mit einem Großbuchstaben.
+- `ChangeLobbySettingsRequest` wird vom JavaFX-Client nicht verwendet. Neue Clients
+  sollten `ChangeLobbyConfigRequest` senden.
+- `UserRequestsJoinLobbyRequest` beantwortet eine Beitrittsanfrage. `response` enthält
+  den Payload der empfangenen `UserRequestsJoinLobbyResponse`.
+- `SendEmojiReactionRequest` wirkt nur während des Spiels. Erlaubt sind `🖕`, `❤️`,
+  `😠` und `😭`.
 
 ## 5. Server-Responses und Events
 
@@ -128,10 +150,15 @@ Responses werden vom Server über dieselbe WebSocket-Verbindung gesendet:
 | `CreateAccountFailedResponse` | `status` |
 | `CheckIfUserAlreadyExistsResponse` | `username`, `email`, `userAlreadyExists`, `emailAlreadyExists` |
 | `ForgotPasswordResponse` | `status` |
-| `LobbyInfoResponse` | `lobbyId`, `status`, `users` |
+| `GetAllLobbiesResponse` | `lobbies` (Liste von `LobbyInfoResponse`-Payloads) |
+| `LobbyInfoResponse` | `lobbyId`, `status`, `mode`, `type`, `users` |
 | `LobbyNotFoundResponse` | `user` |
-| `LobbyJoinRefusedResponse` | `user`, `lobbyInfo` |
+| `LobbyJoinRefusedResponse` | `user`, `lobbyInfo`, `error` |
+| `UserRequestsJoinLobbyResponse` | `user` |
+| `KickPlayerFromLobbyResponse` | leerer Payload `{}` |
 | `ReceiveChatMessageResponse` | `message`, `user` |
+| `EmojiReactionResponse` | `emoji`, `senderUsername` |
+| `GameStartCountdownResponse` | `active` |
 | `StartGameResponse` | `enemies` |
 | `CardAddResponse` | `card` |
 | `PlayerGetResponse` | `player` |
@@ -141,11 +168,21 @@ Responses werden vom Server über dieselbe WebSocket-Verbindung gesendet:
 | `EnemyDrawnCardsResponse` | `playerIndex`, `cardsDrawn` |
 | `GameOverResponse` | `players`, `leftPlayers` |
 | `UnoNotificationResponse` | `username`, `didSayUno` |
+| `MatchesStatisticsResponse` | `matches`, `profileImages` |
 | `HeartbeatPongResponse` | leerer Payload `{}` |
 
 Der Server kann Responses auch als Events an mehrere Spieler einer Lobby
 schicken. Deshalb muss ein Client auch Nachrichten verarbeiten, die nicht
 direkt auf seinen letzten Request folgen.
+
+Hinweise zu einzelnen Responses:
+
+- `UserRequestsJoinLobbyResponse` bekommt der Lobbyleiter, wenn jemand einer Lobby
+  auf Anfrage beitreten will. Antwortet er nicht innerhalb von 15 Sekunden, wird die
+  Anfrage abgelehnt.
+- `KickPlayerFromLobbyResponse` bekommt der Spieler, der aus der Lobby entfernt wurde.
+- `GameStartCountdownResponse` startet den Countdown von 5 Sekunden (`active` ist
+  `true`) oder bricht ihn ab (`false`).
 
 Beispiel eines Server-Events:
 
@@ -162,6 +199,17 @@ Beispiel eines Server-Events:
 
 ## 6. Gemeinsame Datenobjekte
 
+### Lobby-Werte
+
+| Feld | Werte |
+|---|---|
+| `status` | `0` wartet auf Spieler, `1` voll, `2` im Spiel |
+| `mode`, `lobbyMode` | `0` UNO Classic, `1` UNO Dos |
+| `type`, `LobbyType`, `joinMethod` | `0` offen, `1` auf Anfrage, `2` nur mit Code |
+| `error` | `0` Lobby voll oder im Spiel, `1` abgelehnt, `2` keine Antwort, `3` nur mit Code |
+
+Die `lobbyId` ist gleichzeitig der 6-stellige Lobby-Code.
+
 ### User
 
 ```json
@@ -173,11 +221,14 @@ Beispiel eines Server-Events:
   "email": "alice@example.com",
   "gamesWon": 4,
   "gamesLost": 2,
-  "createdAt": "2026-10-07T16:00:00.000+00:00",
-  "lastLogin": "2026-10-07T18:00:00.000+00:00",
-  "profileImageData": "BASE64_DATA"
+  "createdAt": 1791388800000,
+  "lastLogin": 1791396000000,
+  "profileImageData": "BASE64_DATA",
+  "ready": false
 }
 ```
+
+Zeitpunkte werden als Millisekunden seit dem 1. Jänner 1970 (UTC) übertragen.
 
 Passwort-Hashes und Passwort-Salts gehören nicht in Client-Payloads. Clients
 senden nur das Klartextpasswort innerhalb einer TLS-geschützten
@@ -226,11 +277,29 @@ mit Farbwahl.
 }
 ```
 
+### Match
+
+`MatchesStatisticsResponse.matches` enthält die Spiele des Benutzers, das neueste zuerst:
+
+```json
+{
+  "matchId": 12,
+  "players": [
+    { "userId": 7, "username": "alice", "placement": 1 },
+    { "userId": 9, "username": "bob", "placement": 2 }
+  ],
+  "timestamp": 1791396000000
+}
+```
+
+`profileImages` ordnet jeder Benutzer-ID ein Profilbild zu. Spieler ohne Profilbild
+fehlen darin.
+
 ### Binärdaten
 
 Java-`byte[]`-Felder werden als Base64-Strings übertragen. Das betrifft
-Profilbilder und Bilddaten in `User`, `Player`, `Enemy` sowie
-`SetProfileImageRequest.imageData`.
+Profilbilder und Bilddaten in `User`, `Player`, `Enemy`, `MatchesStatisticsResponse`
+sowie `SetProfileImageRequest.imageData`.
 
 ## 7. Fehler- und Verbindungsverhalten
 

@@ -5,7 +5,7 @@ Account anlegt, eine Lobby öffnet und spielt. Der zweite Teil richtet sich an
 Entwickler und erklärt, wie man den Client startet und eine neue Version
 veröffentlicht.
 
-Die Anleitung beschreibt die Version v1.2.0. Welche Funktion ab welcher Version
+Die Anleitung beschreibt die Version v1.2.1. Welche Funktion ab welcher Version
 verfügbar ist, steht auf der Seite [Versionen](Versionen).
 
 ## Inhalt
@@ -37,7 +37,10 @@ Teil 2: Entwickler
 
 ## 1. Installation
 
-Das Spiel gibt es nur für Windows.
+Das Spiel gibt es für Windows und seit v1.2.1 auch für Linux. Eine Java-Installation
+ist nicht nötig, die Laufzeitumgebung ist enthalten.
+
+### Windows
 
 1. Die [Releases-Seite](https://github.com/MarcelStuebl/uno/releases/latest)
    öffnen.
@@ -46,12 +49,35 @@ Das Spiel gibt es nur für Windows.
    die Datenschutzerklärung an.
 4. UNO über das Startmenü oder die Verknüpfung starten.
 
-Eine Java-Installation ist nicht nötig, die Laufzeitumgebung ist im
-Installationsprogramm enthalten.
-
 Die `.exe` ist nicht signiert. Windows kann deshalb beim Start die Meldung "Der
 Computer wurde durch Windows geschützt" anzeigen. Dann auf "Weitere Informationen"
 und "Trotzdem ausführen" klicken.
+
+### Linux
+
+Die Linux-Version läuft auf 64-Bit-PCs (x86_64) mit grafischer Oberfläche. Sie wird
+nicht installiert, sondern nur entpackt.
+
+1. Die [Releases-Seite](https://github.com/MarcelStuebl/uno/releases/latest)
+   öffnen.
+2. Unter "Assets" die Datei `UNO-<Version>-linux.tar.gz` herunterladen.
+3. Die Datei im Download-Ordner entpacken:
+
+```bash
+tar -xzf UNO-*-linux.tar.gz
+```
+
+4. UNO starten:
+
+```bash
+./UNO/bin/UNO
+```
+
+Für eine neue Version zuerst den alten Ordner `UNO` und die alte `tar.gz`-Datei
+löschen, dann die neue Datei entpacken.
+
+Welche Daten das Spiel überträgt, steht in der
+[Datenschutzerklärung](https://github.com/MarcelStuebl/uno/blob/master/PRIVACY.md).
 
 ## 2. Verbindung zum Server
 
@@ -87,7 +113,9 @@ Es muss nichts eingestellt werden.
    klicken.
 7. Danach kommt man zurück zum Anmeldebildschirm und kann sich einloggen.
 
-Ist der Code falsch, erscheint "Verification code is incorrect!".
+Ist der Code falsch, erscheint "Verification code is incorrect!". Der Code gilt
+10 Minuten. Nach 5 falschen Eingaben ist er ungültig, dann muss man einen neuen
+anfordern.
 
 ## 4. Anmelden
 
@@ -110,7 +138,8 @@ Hinweise:
 
 - Ist die E-Mail-Adresse nicht registriert, erscheint "Email address not
   found!".
-- Wird zu oft hintereinander ein Code angefordert, erscheint "To fast! Try
+- Der Code gilt 10 Minuten. Nach 5 falschen Eingaben ist er ungültig.
+- Pro Account kann man einen Code pro Minute anfordern. Sonst erscheint "To fast! Try
   again later." In diesem Fall kurz warten.
 - Mit "zurück" kann man den Vorgang jederzeit abbrechen.
 
@@ -412,7 +441,7 @@ mvn test
 
 ## 15. Neue Version veröffentlichen
 
-Die Windows-EXE wird automatisch über GitHub Actions gebaut.
+Die Windows-EXE und die Linux-Version werden automatisch über GitHub Actions gebaut.
 
 1. Änderungen auf `master` mergen.
 2. Prüfen, dass in `Client.java` der Produktionsserver eingetragen ist.
@@ -426,12 +455,13 @@ git tag v1.3.0
 git push origin v1.3.0
 ```
 
-4. Der Workflow `client-release.yml` baut mit `jpackage` die Datei
-   `UNO-1.3.0.exe` und hängt sie an das GitHub-Release `v1.3.0`. Die Beschreibung
-   kommt aus `.github/release-notes.md`, die Liste der Änderungen ergänzt GitHub.
+4. Der Workflow `client-release.yml` baut mit `jpackage` zuerst `UNO-1.3.0.exe` und
+   danach `UNO-1.3.0-linux.tar.gz`. Beide Dateien hängt er an das GitHub-Release
+   `v1.3.0`. Die Beschreibung kommt aus `.github/release-notes.md`, die Liste der
+   Änderungen ergänzt GitHub.
 5. Auf der [Releases-Seite](https://github.com/MarcelStuebl/uno/releases)
-   kontrollieren, ob die EXE dabei ist.
+   kontrollieren, ob beide Dateien dabei sind.
 6. Die neue Version auf der Seite [Versionen](Versionen) eintragen.
 
-Die Versionsnummer der EXE wird aus dem Tag genommen (`v1.3.0` wird zu
+Die Versionsnummer wird aus dem Tag genommen (`v1.3.0` wird zu
 `1.3.0`).

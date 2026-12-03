@@ -2,10 +2,10 @@
 
 Willkommen im Wiki zum UNO-Projekt der HTBLA Steyr.
 
-UNO ist eine digitale Umsetzung des Kartenspiels als JavaFX-Anwendung. Gespielt
-wird nur online im Multiplayer mit 2 bis 4 Spielern. Der Server läuft als
-Docker-Container auf einem Raspberry Pi und ist über eine WebSocket-Verbindung
-erreichbar.
+UNO ist eine digitale Umsetzung des Kartenspiels als JavaFX-Anwendung für Windows
+und Linux. Gespielt wird nur online im Multiplayer mit 2 bis 4 Spielern. Der Server
+läuft als Docker-Container auf einem Raspberry Pi und ist über eine
+WebSocket-Verbindung erreichbar.
 
 ## Seiten
 
